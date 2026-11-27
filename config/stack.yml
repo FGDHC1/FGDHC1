@@ -19,8 +19,8 @@ groups:
   - title: Use daily
     note: systems & tools
     items:
-      - bazzite
-      - macos
+      - { icon: bazzite, label: Bazzite }
+      - { icon: apple, label: macOS }
       - windows
       - git
       - homeassistant
