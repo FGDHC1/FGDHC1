@@ -69,6 +69,8 @@
                   "anyOf": [
                     {
                       "enum": [
+                        "apple",
+                        "bazzite",
                         "1001tracklists",
                         "1and1",
                         "1dot1dot1dot1",
@@ -261,7 +263,6 @@
                         "appian",
                         "appimage",
                         "appium",
-                        "apple",
                         "applearcade",
                         "applemusic",
                         "applenews",
@@ -3543,6 +3544,8 @@
                         "zyte"
                       ],
                       "markdownEnumDescriptions": [
+                        "eigenes Icon (config/icons/apple.svg)",
+                        "eigenes Icon (config/icons/bazzite.svg)",
                         "1001Tracklists",
                         "1&1",
                         "1.1.1.1",
@@ -3735,7 +3738,6 @@
                         "Appian",
                         "AppImage",
                         "Appium",
-                        "Apple",
                         "Apple Arcade",
                         "Apple Music",
                         "Apple News",
@@ -7035,6 +7037,8 @@
                       "anyOf": [
                         {
                           "enum": [
+                            "apple",
+                            "bazzite",
                             "1001tracklists",
                             "1and1",
                             "1dot1dot1dot1",
@@ -7227,7 +7231,6 @@
                             "appian",
                             "appimage",
                             "appium",
-                            "apple",
                             "applearcade",
                             "applemusic",
                             "applenews",
@@ -10509,6 +10512,8 @@
                             "zyte"
                           ],
                           "markdownEnumDescriptions": [
+                            "eigenes Icon (config/icons/apple.svg)",
+                            "eigenes Icon (config/icons/bazzite.svg)",
                             "1001Tracklists",
                             "1&1",
                             "1.1.1.1",
@@ -10701,7 +10706,6 @@
                             "Appian",
                             "AppImage",
                             "Appium",
-                            "Apple",
                             "Apple Arcade",
                             "Apple Music",
                             "Apple News",
