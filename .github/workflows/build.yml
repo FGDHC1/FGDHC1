@@ -41,8 +41,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-        with:
-          fetch-depth: 2
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -65,6 +63,8 @@ jobs:
       PALETTE: ${{ inputs.palette }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v6
         with:
           node-version: 24
