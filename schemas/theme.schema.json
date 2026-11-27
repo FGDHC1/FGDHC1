@@ -1,0 +1,216 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Grund-Palette und Schriften",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "preset",
+    "fonts"
+  ],
+  "properties": {
+    "preset": {
+      "enum": [
+        "daily",
+        "jungle",
+        "ocean",
+        "violet",
+        "ember",
+        "amber",
+        "sand"
+      ],
+      "description": "Palette aus config/palettes.yml, oder daily = jeden Tag eine andere (siehe rotation)"
+    },
+    "rotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Nur fuer preset: daily",
+      "properties": {
+        "by": {
+          "enum": [
+            "cycle",
+            "weekday"
+          ],
+          "description": "cycle = der Reihe nach, Tag fuer Tag · weekday = 7 Eintraege, Montag bis Sonntag"
+        },
+        "palettes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "jungle",
+              "ocean",
+              "violet",
+              "ember",
+              "amber",
+              "sand"
+            ]
+          },
+          "description": "Welche Paletten in welcher Reihenfolge"
+        },
+        "timezone": {
+          "type": "string",
+          "description": "Zeitzone fuer den Tageswechsel, z. B. Europe/Zurich"
+        }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "einzelne Farben der Palette ueberschreiben, pro Modus",
+      "properties": {
+        "dark": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "bg": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "surface2": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "line": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "text": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "muted": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "faint": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "accentSoft": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "highlight": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            }
+          }
+        },
+        "light": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "bg": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "surface2": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "line": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "text": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "muted": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "faint": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "accentSoft": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "highlight": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            }
+          }
+        }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "enum": [
+            "space-grotesk",
+            "fraunces",
+            "inter"
+          ],
+          "description": "Schrift fuer Titel"
+        },
+        "body": {
+          "enum": [
+            "inter"
+          ],
+          "description": "Schrift fuer Text"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Farbpaletten",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "art",
+      "dark",
+      "light"
+    ],
+    "properties": {
+      "art": {
+        "enum": [
+          "leaves",
+          "waves",
+          "dunes"
+        ],
+        "description": "Motiv im Header"
+      },
+      "dark": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bg",
+          "surface",
+          "surface2",
+          "line",
+          "text",
+          "muted",
+          "faint",
+          "accent",
+          "accentSoft",
+          "highlight",
+          "layers",
+          "spotify"
+        ],
+        "properties": {
+          "bg": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "surface": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "surface2": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "line": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "text": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "muted": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "faint": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "accent": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "accentSoft": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "highlight": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "minItems": 5,
+            "maxItems": 5,
+            "description": "5 Motivfarben, hinten -> vorne"
+          },
+          "spotify": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hintergrund der Now-playing-Karte (Text dort ist immer weiss)"
+          }
+        },
+        "description": "Farben fuer GitHub dunkel"
+      },
+      "light": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bg",
+          "surface",
+          "surface2",
+          "line",
+          "text",
+          "muted",
+          "faint",
+          "accent",
+          "accentSoft",
+          "highlight",
+          "layers",
+          "spotify"
+        ],
+        "properties": {
+          "bg": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "surface": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "surface2": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "line": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "text": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "muted": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "faint": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "accent": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "accentSoft": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "highlight": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hex-Farbe, z. B. \"#6cc489\""
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "format": "color",
+              "description": "Hex-Farbe, z. B. \"#6cc489\""
+            },
+            "minItems": 5,
+            "maxItems": 5,
+            "description": "5 Motivfarben, hinten -> vorne"
+          },
+          "spotify": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "format": "color",
+            "description": "Hintergrund der Now-playing-Karte (Text dort ist immer weiss)"
+          }
+        },
+        "description": "Farben fuer GitHub hell"
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Music-Abschnitt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "section",
+    "nowPlaying",
+    "onRepeat"
+  ],
+  "properties": {
+    "palette": {
+      "type": "string",
+      "description": "Eigene Palette nur fuer diese Karte. Leer = Palette aus theme.yml, daily = jeden Tag eine andere",
+      "enum": [
+        "",
+        "daily",
+        "jungle",
+        "ocean",
+        "violet",
+        "ember",
+        "amber",
+        "sand"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "description": "Abschnittstitel ueber der Karte",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Ueberschrift, \"\" = nur Punkt und Linie"
+        },
+        "note": {
+          "type": "string",
+          "description": "kleiner Text rechts, \"\" = keiner"
+        }
+      }
+    },
+    "nowPlaying": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uid"
+      ],
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "deine uid bei spotify-github-profile.kittinanx.com"
+        },
+        "theme": {
+          "enum": [
+            "default",
+            "compact",
+            "natemoo-re",
+            "novatorem",
+            "karaoke",
+            "spotify-embed",
+            "apple"
+          ]
+        }
+      }
+    },
+    "onRepeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider"
+      ],
+      "properties": {
+        "provider": {
+          "enum": [
+            "none",
+            "lastfm",
+            "spotify"
+          ],
+          "markdownEnumDescriptions": [
+            "keine zweite Karte",
+            "Last.fm, 1 Secret (LASTFM_API_KEY)",
+            "eigene Spotify-App, 3 Secrets"
+          ]
+        },
+        "user": {
+          "type": "string",
+          "description": "Last.fm-Benutzername (nur bei lastfm)"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "range": {
+          "enum": [
+            "week",
+            "month",
+            "half-year",
+            "all-time"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "description": "Ueberschrift der Karte. Standard: \"On repeat\". \"\" = ausblenden"
+        },
+        "rangeLabel": {
+          "type": "string",
+          "description": "Text oben rechts. Standard: \"automatisch, z. B. last 4 weeks\". \"\" = ausblenden"
+        }
+      }
+    }
+  }
+}

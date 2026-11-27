@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Header-Banner",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [],
+  "properties": {
+    "palette": {
+      "type": "string",
+      "description": "Eigene Palette nur fuer diese Karte. Leer = Palette aus theme.yml, daily = jeden Tag eine andere",
+      "enum": [
+        "",
+        "daily",
+        "jungle",
+        "ocean",
+        "violet",
+        "ember",
+        "amber",
+        "sand"
+      ]
+    },
+    "greeting": {
+      "type": "string",
+      "description": "kleine Zeile ueber dem Namen"
+    },
+    "name": {
+      "type": "string",
+      "description": "grosser Name"
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Zeile unter dem Namen"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5,
+      "description": "Pillen unten (max. 5)"
+    },
+    "fireflies": {
+      "type": "boolean",
+      "description": "Lichtpunkte im Banner"
+    }
+  }
+}

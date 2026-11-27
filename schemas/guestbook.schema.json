@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Guestbook",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "section",
+    "issue"
+  ],
+  "properties": {
+    "palette": {
+      "type": "string",
+      "description": "Eigene Palette nur fuer diese Karte. Leer = Palette aus theme.yml, daily = jeden Tag eine andere",
+      "enum": [
+        "",
+        "daily",
+        "jungle",
+        "ocean",
+        "violet",
+        "ember",
+        "amber",
+        "sand"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "description": "Abschnittstitel ueber der Karte",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Ueberschrift, \"\" = nur Punkt und Linie"
+        },
+        "note": {
+          "type": "string",
+          "description": "kleiner Text rechts, \"\" = keiner"
+        }
+      }
+    },
+    "button": {
+      "type": "string",
+      "description": "Text auf dem Button"
+    },
+    "issue": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Nummer des Guestbook-Issues"
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lastSigned": {
+          "type": "string",
+          "description": "Zeile ueber der Tabelle, {user} {date}. Standard: \"Last signed by {user} · {date}\". \"\" = ausblenden"
+        },
+        "colGuest": {
+          "type": "string",
+          "description": "Spaltentitel links. Standard: \"Guest\". \"\" = ausblenden"
+        },
+        "colMessage": {
+          "type": "string",
+          "description": "Spaltentitel rechts. Standard: \"Message\". \"\" = ausblenden"
+        },
+        "mapCaption": {
+          "type": "string",
+          "description": "Text unter der Karte, {pins} {guests}. Standard: \"{pins} on the map · {guests} total\". \"\" = ausblenden"
+        }
+      }
+    }
+  }
+}

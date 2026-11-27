@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Activity-Karten",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "section"
+  ],
+  "properties": {
+    "palette": {
+      "type": "string",
+      "description": "Eigene Palette nur fuer diese Karte. Leer = Palette aus theme.yml, daily = jeden Tag eine andere",
+      "enum": [
+        "",
+        "daily",
+        "jungle",
+        "ocean",
+        "violet",
+        "ember",
+        "amber",
+        "sand"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "description": "Abschnittstitel ueber der Karte",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Ueberschrift, \"\" = nur Punkt und Linie"
+        },
+        "note": {
+          "type": "string",
+          "description": "kleiner Text rechts, \"\" = keiner"
+        }
+      }
+    },
+    "days": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 180,
+      "description": "Tage im Balkendiagramm"
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "type": "string",
+          "description": "Beschriftung links. Standard: \"Total contributions\". \"\" = ausblenden"
+        },
+        "totalSub": {
+          "type": "string",
+          "description": "kleine Zeile links. Standard: \"All time\". \"\" = ausblenden"
+        },
+        "current": {
+          "type": "string",
+          "description": "Beschriftung Mitte. Standard: \"Current streak\". \"\" = ausblenden"
+        },
+        "longest": {
+          "type": "string",
+          "description": "Beschriftung rechts. Standard: \"Longest streak\". \"\" = ausblenden"
+        },
+        "dates": {
+          "type": "boolean",
+          "description": "Datumsbereiche unter den Streaks zeigen"
+        },
+        "chart": {
+          "type": "string",
+          "description": "Titel Diagramm, {days} = Anzahl Tage. Standard: \"Last {days} days\". \"\" = ausblenden"
+        },
+        "chartCount": {
+          "type": "string",
+          "description": "rechts oben, {n} = Summe. Standard: \"{n} contributions\". \"\" = ausblenden"
+        },
+        "peak": {
+          "type": "string",
+          "description": "Markierung am hoechsten Balken, {n} {date}. Standard: \"Peak {n} · {date}\". \"\" = ausblenden"
+        }
+      }
+    }
+  }
+}

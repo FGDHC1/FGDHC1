@@ -82,6 +82,6 @@
 <br>
 <br>
 
-<p align="center"><a href="https://github.com/FGDHC1/FGDHC1_Test/issues/1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-guestbook-dark.svg"><img src="assets/btn-guestbook-light.svg" height="50" alt="Sign the guestbook"></picture></a></p>
+<p align="center"><a href="https://github.com/FGDHC1/FGDHC1/issues/1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-guestbook-dark.svg"><img src="assets/btn-guestbook-light.svg" height="50" alt="Sign the guestbook"></picture></a></p>
 
 <p align="center"><sub>Want a pin on the map? Set a location in your GitHub profile first, a city or country is enough.<br>Already signed? Add it now and edit your comment once to refresh the map.<br>Guestbook idea by <a href="https://github.com/Shrooxie">@Shrooxie</a>.</sub></p>
