@@ -62,12 +62,18 @@ const schema = (title, properties, required = []) => ({
   properties,
 });
 
+// Eigene Icons zuerst; ein Name, den es auch bei simple-icons gibt (z. B. "apple"), nur EINMAL (enum darf keine Duplikate haben)
+const iconNames = [
+  ...customIcons.map((c) => ({ slug: c, desc: `eigenes Icon (config/icons/${c}.svg)` })),
+  ...icons.filter((i) => !customIcons.includes(i.slug)).map((i) => ({ slug: i.slug, desc: i.title })),
+];
+
 const iconSlug = {
   description: 'Icon-Name von simpleicons.org, oder eine Datei in config/icons/. Unbekannt = Kachel mit Initialen.',
   type: 'string',
   // anyOf: Vorschlaege aus der Liste, aber jeder Text ist erlaubt (z. B. "bazzite")
   anyOf: [
-    { enum: [...customIcons, ...icons.map((i) => i.slug)], markdownEnumDescriptions: [...customIcons.map((c) => `eigenes Icon (config/icons/${c}.svg)`), ...icons.map((i) => i.title)] },
+    { enum: iconNames.map((n) => n.slug), markdownEnumDescriptions: iconNames.map((n) => n.desc) },
     { pattern: '^[a-z0-9.+-]+$' },
   ],
 };

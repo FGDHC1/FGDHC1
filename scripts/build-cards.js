@@ -33,7 +33,8 @@ function resolveItem(item) {
   if (fs.existsSync(custom)) {
     // Eigene SVG: Inhalt uebernehmen, alles in der Akzentfarbe einfaerben
     const raw = fs.readFileSync(custom, 'utf8');
-    const vb = (raw.match(/viewBox="([^"]+)"/) || [, '0 0 24 24'])[1];
+    const wh = raw.match(/<svg[^>]*\swidth="([\d.]+)"[^>]*\sheight="([\d.]+)"/);   // ohne viewBox: aus width/height ableiten
+    const vb = (raw.match(/viewBox="([^"]+)"/) || [, wh ? `0 0 ${wh[1]} ${wh[2]}` : '0 0 24 24'])[1];
     const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/fill="(?!none)[^"]*"/g, '');
     return { slug, label, draw: (x, y, s, c) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="${vb}" fill="${c}">${inner}</svg>` };
   }
