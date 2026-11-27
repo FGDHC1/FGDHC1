@@ -41,6 +41,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -107,10 +109,13 @@ jobs:
           git add -A assets schemas .vscode README.md guestbook.json guestbook-map-*.svg
           if git diff --cached --quiet; then
             echo "Nichts geaendert."
+          elif [ "$(git log -1 --format=%an)" = "github-actions[bot]" ]; then
+            git commit --amend --reset-author -m "🎨 build profile"
+            git push --force-with-lease origin HEAD:main
           else
             git commit -m "🎨 build profile"
             git pull --rebase origin main
-            git push
+            git push origin HEAD:main
           fi
 
       - name: Summary
