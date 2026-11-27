@@ -1,4 +1,5 @@
 // scripts/generate-stats.js
+// Farben und Anzahl Tage kommen aus config/activity.yml + config/theme.yml (ueber scripts/config.js).
 // Holt deine Contributions per GitHub GraphQL-API und baut daraus zwei SVGs:
 //   stats-streak.svg   (Total / Current Streak / Longest Streak)
 //   stats-activity.svg (Flaechendiagramm der letzten 90 Tage mit Peak-Punkt)
@@ -8,17 +9,10 @@ const fs = require('fs');
 const USER = process.env.GH_USER;
 const TOKEN = process.env.GITHUB_TOKEN;
 
-const GRAPH_DAYS = 90;
-const C = {
-  bg: '#1a1b27',
-  grid: '#2f334d',
-  title: '#70a5fd',
-  text: '#a9b1d6',
-  muted: '#565f89',
-  blue: '#7aa2f7',
-  orange: '#ff9e64',
-};
-const FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif";
+const { config, theme: T, useTheme, MODES, label } = require('./config');
+const L = config.activity.labels || {};
+const GRAPH_DAYS = config.activity.days || 90;
+const FONT = "'Segoe UI', Inter, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif";
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 // ---------- 1. Daten holen ----------
@@ -131,27 +125,30 @@ const fmtRange = (a, b, withYear = false) =>
   a ? `${fmtDay(a, withYear)} – ${fmtDay(b, withYear)}` : '–';
 
 function renderStreakSvg(s) {
-  const col = (cx, num, label, sub, labelColor, numColor) => `
-  <text x="${cx}" y="64" text-anchor="middle" font-size="32" font-weight="700" fill="${numColor}">${esc(num)}</text>
-  <text x="${cx}" y="90" text-anchor="middle" font-size="13" fill="${labelColor}">${esc(label)}</text>
-  <text x="${cx}" y="108" text-anchor="middle" font-size="11" fill="${C.muted}">${esc(sub)}</text>`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="130" viewBox="0 0 600 130" font-family="${FONT}" role="img" aria-label="Contribution streaks">
+  const W = 900;
+  const H = 150;
+  const col = (cx, num, label, sub, hot) => // label/sub leer = nicht gezeichnet
+ `
+  <text x="${cx}" y="72" text-anchor="middle" font-size="40" font-weight="700" fill="${hot ? T.highlight : T.text}">${esc(num)}</text>
+  ${label ? `<text x="${cx}" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="${hot ? T.highlight : T.muted}">${esc(label)}</text>` : ''}
+  ${sub ? `<text x="${cx}" y="121" text-anchor="middle" font-size="12" fill="${T.faint}">${esc(sub)}</text>` : ''}`;
+  const hotDot = s.current.len > 0;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${FONT}" role="img" aria-label="Contribution streaks">
   <title>Contribution streaks</title>
-  <rect width="600" height="130" rx="10" fill="${C.bg}"/>
-  <line x1="200" y1="28" x2="200" y2="102" stroke="${C.grid}"/>
-  <line x1="400" y1="28" x2="400" y2="102" stroke="${C.grid}"/>${col(100, s.total, 'Total Contributions', 'All time', C.text, C.blue)}${col(300, s.current.len, 'Current Streak', fmtRange(s.current.start, s.current.end), C.orange, C.orange)}${col(500, s.longest.len, 'Longest Streak', fmtRange(s.longest.start, s.longest.end, true), C.text, C.blue)}
+  <rect width="${W}" height="${H}" rx="18" fill="${T.bg}"/>
+  <line x1="300" y1="36" x2="300" y2="114" stroke="${T.line}"/>
+  <line x1="600" y1="36" x2="600" y2="114" stroke="${T.line}"/>${col(150, s.total, label(L, 'total', 'Total contributions'), label(L, 'totalSub', 'All time'), false)}${col(450, s.current.len, label(L, 'current', 'Current streak'), L.dates === false ? '' : fmtRange(s.current.start, s.current.end), hotDot)}${col(750, s.longest.len, label(L, 'longest', 'Longest streak'), L.dates === false ? '' : fmtRange(s.longest.start, s.longest.end, true), false)}
 </svg>
 `;
 }
 
 function renderActivitySvg(s) {
-  const W = 600;
-  const H = 200;
-  const left = 40;
-  const right = 584;
-  const top = 56;
-  const bottom = 160;
+  const W = 900;
+  const H = 240;
+  const left = 56;
+  const right = 868;
+  const top = 72;
+  const bottom = 192;
 
   const n = s.graph.length;
   const maxCount = s.peakIdx >= 0 ? s.graph[s.peakIdx].count : 0;
@@ -159,42 +156,51 @@ function renderActivitySvg(s) {
   const x = (i) => (n > 1 ? left + (i / (n - 1)) * (right - left) : left);
   const y = (v) => bottom - (v / yTop) * (bottom - top);
 
-  const pts = s.graph.map((d, i) => [x(i), y(d.count)]);
-  const line = pts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' ');
-  const area = `${left},${bottom} ${line} ${x(n - 1).toFixed(1)},${bottom}`;
+  // Ein abgerundeter Balken pro Tag -> ehrlicher als eine Kurve bei Tageswerten
+  const pitch = (right - left) / Math.max(n, 1);
+  const bw = Math.max(2, pitch * 0.62);
+  const bx = (i) => left + i * pitch + (pitch - bw) / 2;
+  const bars = s.graph.map((d, i) => {
+    if (d.count === 0) return `<rect x="${bx(i).toFixed(1)}" y="${bottom - 2}" width="${bw.toFixed(1)}" height="2" rx="1" fill="${T.line}"/>`;
+    const h = Math.max(3, bottom - y(d.count));
+    const hot = i === s.peakIdx;
+    return `<rect x="${bx(i).toFixed(1)}" y="${(bottom - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(3, bw / 2).toFixed(1)}" fill="${hot ? T.highlight : T.accent}" fill-opacity="${hot ? 1 : (0.45 + 0.55 * d.count / yTop).toFixed(2)}"/>`;
+  }).join('');
+  const pts = s.graph.map((d, i) => [bx(i) + bw / 2, y(d.count)]);
 
   let grid = '';
   for (let k = 0; k <= 4; k += 1) {
     const v = (yTop / 4) * k;
-    grid += `\n  <line x1="${left}" y1="${y(v).toFixed(1)}" x2="${right}" y2="${y(v).toFixed(1)}" stroke="${C.grid}"/>`;
-    grid += `\n  <text x="${left - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="${C.muted}">${v}</text>`;
+    grid += `\n  <line x1="${left}" y1="${y(v).toFixed(1)}" x2="${right}" y2="${y(v).toFixed(1)}" stroke="${T.line}" ${k === 0 ? '' : 'stroke-dasharray="2 4"'}/>`;
+    grid += `\n  <text x="${left - 12}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${T.faint}">${v}</text>`;
   }
 
   let months = '';
   s.graph.forEach((d, i) => {
     if (d.date.endsWith('-01')) {
       const m = Number(d.date.split('-')[1]);
-      months += `\n  <text x="${x(i).toFixed(1)}" y="182" font-size="10" fill="${C.muted}">${MONTHS[m - 1]}</text>`;
+      months += `\n  <text x="${x(i).toFixed(1)}" y="216" font-size="11" fill="${T.faint}">${MONTHS[m - 1]}</text>`;
     }
   });
 
+  const sum90 = s.graph.reduce((a, d) => a + d.count, 0);
   let peak = '';
   if (s.peakIdx >= 0) {
     const [px, py] = pts[s.peakIdx];
     const d = s.graph[s.peakIdx];
-    const anchor = px > right - 110 ? 'end' : 'start';
+    const anchor = px > right - 130 ? 'end' : 'start';
     const tx = anchor === 'end' ? px - 8 : px + 8;
-    peak = `
-  <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5" fill="${C.orange}"/>
-  <text x="${tx.toFixed(1)}" y="${(py - 8).toFixed(1)}" text-anchor="${anchor}" font-size="11" fill="${C.orange}">Peak: ${d.count} · ${esc(fmtDay(d.date))}</text>`;
+    const peakText = label(L, 'peak', 'Peak {n} · {date}', { n: d.count, date: fmtDay(d.date) });
+    if (peakText) peak = `
+  <text x="${tx.toFixed(1)}" y="${(py - 8).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="600" fill="${T.highlight}">${esc(peakText)}</text>`;
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${FONT}" role="img" aria-label="Contribution activity der letzten ${GRAPH_DAYS} Tage">
-  <title>Contribution Activity</title>
-  <rect width="${W}" height="${H}" rx="10" fill="${C.bg}"/>
-  <text x="24" y="30" font-size="14" font-weight="600" fill="${C.title}">Contribution Activity</text>${grid}${months}
-  <polygon points="${area}" fill="${C.blue}" fill-opacity="0.18"/>
-  <polyline points="${line}" fill="none" stroke="${C.blue}" stroke-width="2" stroke-linejoin="round"/>${peak}
+  <title>Contribution activity</title>
+  <rect width="${W}" height="${H}" rx="18" fill="${T.bg}"/>
+  <text x="32" y="40" font-size="15" font-weight="600" fill="${T.text}">${esc(label(L, 'chart', 'Last {days} days', { days: GRAPH_DAYS }))}</text>
+  <text x="868" y="40" text-anchor="end" font-size="13" fill="${T.muted}">${esc(label(L, 'chartCount', '{n} contributions', { n: sum90 }))}</text>${grid}${months}
+  ${bars}${peak}
 </svg>
 `;
 }
@@ -207,8 +213,12 @@ async function main() {
   const stats = computeStats(days, todayStr);
 
   fs.mkdirSync('assets', { recursive: true });
-  fs.writeFileSync('assets/stats-streak.svg', renderStreakSvg(stats));
-  fs.writeFileSync('assets/stats-activity.svg', renderActivitySvg(stats));
+  // Einmal pro Modus: Farben aus config/activity.yml (palette:) bzw. theme.yml
+  for (const mode of MODES) {
+    useTheme('activity', mode);
+    fs.writeFileSync(`assets/stats-streak-${mode}.svg`, renderStreakSvg(stats));
+    fs.writeFileSync(`assets/stats-activity-${mode}.svg`, renderActivitySvg(stats));
+  }
   console.log(
     `OK: total=${stats.total}, current=${stats.current.len}, longest=${stats.longest.len}`
   );

@@ -1,0 +1,26 @@
+# Abschnitt "About": Titel + Karte (assets/about.svg)
+palette: ""
+
+section:
+  title: About
+  note: ""
+
+# Ueberschriften in der Karte ("" = ausblenden)
+labels:
+  profile: Profile
+  languages: Languages
+
+profile:
+  - [Based in, Switzerland]
+  - [Doing, IT apprenticeship]
+  - [Into, "Homelab, networks, automation"]
+  - [Motto, Hell nawww]
+
+# flag  = Laendercode (Autocomplete zeigt alle)
+# level = 0 bis 5 Balken
+# label = Text rechts 
+languages:
+  - { name: Swiss German, flag: ch, level: 5, label: Native }
+  - { name: German,       flag: de, level: 5, label: Native }
+  - { name: English,      flag: gb, level: 4, label: Fluent }
+  - { name: French,       flag: fr, level: 2, label: Basics }

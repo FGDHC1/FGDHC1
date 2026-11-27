@@ -1,243 +1,87 @@
-<!-- FGDHC — GitHub Profile README -->
+<!-- FGDHC — GitHub Profile README
+     Inhalt & Farben: config/*.yml  ·  wird gebaut von .github/workflows/build.yml -->
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="FGDHC — IT apprentice from Switzerland · Homelab, Networks, Automation">
+</picture>
 
-```
-███████╗ ██████╗ ██████╗ ██╗  ██╗ ██████╗
-██╔════╝██╔════╝ ██╔══██╗██║  ██║██╔════╝
-█████╗  ██║  ███╗██║  ██║███████║██║
-██╔══╝  ██║   ██║██║  ██║██╔══██║██║
-██║     ╚██████╔╝██████╔╝██║  ██║╚██████╗
-╚═╝      ╚═════╝ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝
-```
+<br>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/title-about-dark.svg">
+  <img src="assets/title-about-light.svg" width="100%" alt="About">
+</picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg">
+  <img src="assets/about-light.svg" width="100%" alt="Based in Switzerland, IT apprenticeship. Languages: German, Swiss German, English, French.">
+</picture>
 
-```bash
-$ whoami
-> FGDHC
+<br>
 
-$ cat /etc/profile.d/fgdhc.conf
-  HANDLE      : FGDHC
-  LOCATION    : Switzerland 🇨🇭
-  OCCUPATION  : Student · Tech Enthusiast
-  FOCUS       : Homelab · Networks · Automation · School Projects
-  PHILOSOPHY  : Hell Nawwww
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/title-music-dark.svg">
+  <img src="assets/title-music-light.svg" width="100%" alt="Music">
+</picture>
 
-$ cat ~/.languages
-  DE  🇩🇪  Deutsch          ████████████  native
-  CH  🇨🇭  Schweizerdeutsch ████████████  native
-  EN  🇬🇧  English          ██████████░░  fluent
-  FR  🇫🇷  Français         ████░░░░░░░░  basics
+<!-- Music -->
+<p align="center"><a href="https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&redirect=true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&cover_image=true&theme=default&show_offline=true&background_color=14311d&bar_color=6cc489&bar_color_cover=false&border_radius=18&interchange=true&profanity=false&hide_remaster=true"><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&cover_image=true&theme=default&show_offline=true&background_color=13221a&bar_color=2c6643&bar_color_cover=false&border_radius=18&interchange=true&profanity=false&hide_remaster=true" width="35%" alt="Now playing on Spotify"></picture></a> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-top-dark.svg"><img src="assets/music-top-light.svg" width="63.5%" alt="Top tracks"></picture></p>
+<!-- /Music -->
 
-$ uptime
-> System stable. No critical incidents. Yet.
+<br>
 
-$ ping fgdhc.ch
-> 64 bytes from fgdhc.ch: icmp_seq=1 ttl=64 time=<1ms  ✓
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/title-stack-dark.svg">
+  <img src="assets/title-stack-light.svg" width="100%" alt="Stack">
+</picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" width="100%" alt="Tech stack">
+</picture>
 
-## `~/music` — Currently Playing
+<br>
 
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/title-activity-dark.svg">
+  <img src="assets/title-activity-light.svg" width="100%" alt="Activity">
+</picture>
 
-[![spotify-github-profile](https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&cover_image=true&theme=default&show_offline=true&background_color=121212&interchange=true&profanity=false&hide_remaster=false&bar_color_cover=true)](https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&redirect=true)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-streak-dark.svg">
+  <img src="assets/stats-streak-light.svg" width="100%" alt="Contribution streaks">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-activity-dark.svg">
+  <img src="assets/stats-activity-light.svg" width="100%" alt="Contribution activity">
+</picture>
 
-</div>
+<br>
 
----
-## `~/stack` — Tools of the Trade
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/title-guestbook-dark.svg">
+  <img src="assets/title-guestbook-light.svg" width="100%" alt="Guestbook">
+</picture>
 
-<div align="center">
-
-### OS & Platform
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![macOS](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white)
-![CachyOS](https://img.shields.io/badge/CachyOS-40bfbf?style=for-the-badge&logo=cachyos&logoColor=white)
-![Windows](https://custom-icon-badges.demolab.com/badge/Windows-0078D6?style=for-the-badge&logo=windows11&logoColor=white)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![Ubuntu Server](https://img.shields.io/badge/Ubuntu_Server-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![Kali](https://img.shields.io/badge/Kali_Linux-268BEE?style=for-the-badge&logo=kali-linux&logoColor=white)
-![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-A22846?style=for-the-badge&logo=Raspberry%20Pi&logoColor=white)
-![rEFInd](https://img.shields.io/badge/rEFInd-444444?style=for-the-badge&logoColor=white)
-![Homeassistant](https://img.shields.io/badge/Home_Assistant-FCC624?style=for-the-badge&logo=homeassistant&logoColor=black)
-
-
-### Tools & Infrastructure
-![Docker](https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white)
-![Traefik](https://img.shields.io/badge/Traefik-24A1C1?style=for-the-badge&logo=traefikproxy&logoColor=white)
-![Portainer](https://img.shields.io/badge/Portainer-13BEF9?style=for-the-badge&logo=portainer&logoColor=white)
-![WireGuard](https://img.shields.io/badge/WireGuard-88171A?style=for-the-badge&logo=wireguard&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
-![UniFi](https://img.shields.io/badge/UniFi-0559C9?style=for-the-badge&logo=ubiquiti&logoColor=white)
-![Jellyfin](https://img.shields.io/badge/Jellyfin-00A4DC?style=for-the-badge&logo=jellyfin&logoColor=white)
-![Sonarr](https://img.shields.io/badge/Sonarr-35C5F4?style=for-the-badge&logo=sonarr&logoColor=white)
-![Radarr](https://img.shields.io/badge/Radarr-FFC230?style=for-the-badge&logo=radarr&logoColor=black)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-
-
-
-
-
-### Languages
-![Python](https://img.shields.io/badge/Python-FFD43B?style=for-the-badge&logo=python&logoColor=black)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=GNU%20Bash&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![YAML](https://img.shields.io/badge/YAML-CB171E?style=for-the-badge&logo=yaml&logoColor=white)
-![Dockerfile](https://img.shields.io/badge/Dockerfile-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![CSS](https://custom-icon-badges.demolab.com/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-
-</div>
-
----
-
-## `~/guestbook`
-
-<div align="center">
-
-### Guestbook List
 <!-- Guestbook -->
-> 👋 Last signed by [@EpicAlpaca55](https://github.com/EpicAlpaca55) on 09.06.2026, 17:53:05
+<sub>Last signed by <a href="https://github.com/Shrooxie">@Shrooxie</a> · 22.06.2026</sub>
 
-| | Name | Date | Message |
-|---|---|---|---|
-| <img src="https://avatars.githubusercontent.com/deonramadani" width="60" height="60"/> | [@deonramadani](https://github.com/deonramadani) 🇨🇭 | 09.06.2026, 11:37:45 | Hello Guys, i just wanted to say that our dear friend FGDHC1 is doing so-called "Arbeitszeitbetrug" while working! |
-| <img src="https://avatars.githubusercontent.com/EpicAlpaca55" width="60" height="60"/> | [@EpicAlpaca55](https://github.com/EpicAlpaca55) | 09.06.2026, 17:53:05 | Well, besides stealing the idea for a guest book from a friend and not having very good taste in music, he is alright. It also seems like he committed "Arbeitszeitbetrug". |
-| <img src="https://avatars.githubusercontent.com/Shrooxie" width="60" height="60"/> | [@Shrooxie](https://github.com/Shrooxie) | 22.06.2026, 12:39:31 | Hi, I am the original inspiration for the guestbook :D Despite the not really tasteful music taste and his weird obsession with Farming Simulator he is a really cool guy (and a BIG nerd). Anyway he also likes to commit so-called "Arbeitszeitbetrug" on the daily |
+| Guest | Message |
+|:--|:--|
+| <img src="https://avatars.githubusercontent.com/deonramadani?s=96" width="48" height="48" alt="@deonramadani"><br>**[@deonramadani](https://github.com/deonramadani)** <img src="assets/flags/ch.svg" width="20" height="15" alt="CH" title="CH"><br><sub>09.06.2026</sub> | Hello Guys, i just wanted to say that our dear friend FGDHC1 is doing so-called "Arbeitszeitbetrug" while working! |
+| <img src="https://avatars.githubusercontent.com/EpicAlpaca55?s=96" width="48" height="48" alt="@EpicAlpaca55"><br>**[@EpicAlpaca55](https://github.com/EpicAlpaca55)**<br><sub>09.06.2026</sub> | Well, besides stealing the idea for a guest book from a friend and not having very good taste in music, he is alright. It also seems like he committed "Arbeitszeitbetrug". |
+| <img src="https://avatars.githubusercontent.com/Shrooxie?s=96" width="48" height="48" alt="@Shrooxie"><br>**[@Shrooxie](https://github.com/Shrooxie)**<br><sub>22.06.2026</sub> | Hi, I am the original inspiration for the guestbook :D Despite the not really tasteful music taste and his weird obsession with Farming Simulator he is a really cool guy (and a BIG nerd). Anyway he also likes to commit so-called "Arbeitszeitbetrug" on the daily |
 <!-- /Guestbook -->
-Thanks to [@Shrooxie](https://github.com/Shrooxie) for the inspiration
 
-[![Add an Entry](https://img.shields.io/badge/✍️_Add_an_Entry_to_the-Guestbook-238636?style=for-the-badge)](https://github.com/FGDHC1/FGDHC1/issues/1)
-> 📍 **Want a pin on the map?** Set a location in your GitHub profile (Edit profile → Location) before you sign. A city or country is enough.  
-> **Already signed?** Set it now and edit your comment once to refresh the map.   
-
-### Guestbook Map
-
-![Guestbook-map](guestbook-map.svg)
-</div>
-
-
----
-
-## `~/projects`
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  PROJECT                DESCRIPTION                  STATUS     │
-├─────────────────────────────────────────────────────────────────┤
-│  homelab-infra          Self-hosted services stack   [ACTIVE]   │
-│  rpi-automation         Raspberry Pi scripts & bots  [ACTIVE]   │
-│  network-configs        vNet / firewall configs      [PRIVATE]  │
-│  school-projects        Various school assignments   [MIXED]    │
-│  [REDACTED]             Something in progress        [NULL]     │
-└─────────────────────────────────────────────────────────────────┘
-```
-
----
-## `~/stats`
-<div align="center">
-
-
-<img src="assets/stats-streak.svg" width="60%"/>
-
----
-
-<img src="assets/stats-activity.svg" width="100%"/>
-
-</div>
-
-## `~/logs` — Hidden entries
-
-<details>
-<summary><code>$ cat /var/log/fgdhc/secret.log</code></summary>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="guestbook-map-dark.svg">
+  <img src="guestbook-map-light.svg" width="100%" alt="Map of where guestbook visitors are from">
+</picture>
 
 <br>
-
-```
-CLEARANCE: GRANTED
-──────────────────────────────────────────────
-
-You actually clicked that. Noted.
-
-Fun fact you didn't ask for:
-The first real computer bug was a moth —
-found trapped in a relay of Harvard's Mark II
-in 1947. Grace Hopper taped it into her logbook:
-  "First actual case of bug being found."
-
-──────────────────────────────────────────────
-Commands that accomplish nothing useful:
-
-  $ sudo rm -rf /production       # please don't
-  $ git push --force origin main  # seriously don't
-  $ chmod 777 /etc                # absolutely not
-
-──────────────────────────────────────────────
-EOF
-```
-
-</details>
-
-<details>
-<summary><code>$ ./diagnostics.sh --full</code></summary>
-
 <br>
 
-```
-Running FGDHC system diagnostics...
-[████████████████████████████████] 100%
+<p align="center"><a href="https://github.com/FGDHC1/FGDHC1_Test/issues/1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-guestbook-dark.svg"><img src="assets/btn-guestbook-light.svg" height="50" alt="Sign the guestbook"></picture></a></p>
 
-caffeine_level .............. LOW        [OK]
-sleep_schedule .............. UNDEFINED  [WARNING]
-homelab_uptime .............. 99.3%      [OK]
-network_stability ........... STABLE     [OK]
-documentation_coverage ...... 12%        [CRITICAL]
-git_commit_quality .......... debatable  [MANUAL REVIEW]
-todo_list_length ............ OVERFLOW   [ERROR]
-overall_vibe ................ nominal    [OK]
-
-RESULT: Operational. Barely.
-```
-
-</details>
-
-<details>
-<summary><code>$ git log --oneline --all | grep "fix"</code></summary>
-
-<br>
-
-```
-a3f1c2e fix
-9b2d4f1 fix2
-c7e8a03 fix_final
-12f3b9d fix_final_v2
-88a1c74 fix_final_ACTUAL
-3d9f201 ok this is actually the fix
-f0c2e55 revert: see previous commit
-71b3a8d fix (for real this time)
-```
-
-</details>
-
----
-
-<div align="center">
-
-```
-╔──────────────────────────────────────────────╗
-│  "To get rid of every Bug and Problem.       │
-|   Just type sudo rm -rf /"                   │
-│                            — FGDHC, probably │
-╚──────────────────────────────────────────────╝
-```
-
-[![Profile Views](https://komarev.com/ghpvc/?username=fgdhc1&color=00ff9f&style=flat-square&label=visitors)](https://github.com/fgdhc1)
-&nbsp;
-[![GitHub followers](https://img.shields.io/github/followers/fgdhc1?label=followers&style=social)](https://github.com/fgdhc1)
-
-</div>
+<p align="center"><sub>Want a pin on the map? Set a location in your GitHub profile first, a city or country is enough.<br>Already signed? Add it now and edit your comment once to refresh the map.<br>Guestbook idea by <a href="https://github.com/Shrooxie">@Shrooxie</a>.</sub></p>

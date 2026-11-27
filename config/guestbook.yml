@@ -1,0 +1,16 @@
+# Abschnitt "Guestbook": Titel, Button, Karte (assets/btn-guestbook.svg, guestbook-map.svg)
+
+palette: ""
+
+section:
+  title: Guestbook
+  note: one entry per person
+
+button: Sign the guestbook
+issue: 1            # Nummer des Issues "Guestbook"
+
+labels:
+  lastSigned: "Last signed by {user} · {date}"
+  colGuest: Guest
+  colMessage: Message
+  mapCaption: "{pins} on the map · {guests} total"

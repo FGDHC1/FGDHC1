@@ -1,0 +1,10 @@
+# Der grosse Banner ganz oben (assets/header.svg)
+
+palette: ""
+
+# Jeder Text: "" = ausblenden
+greeting: "Hi, I’m"
+name: FGDHC
+tagline: IT apprentice from Switzerland
+tags: []   # [] = keine Pillen
+fireflies: true

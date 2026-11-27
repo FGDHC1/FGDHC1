@@ -1,0 +1,22 @@
+# Grund-Palette fuer ALLE Karten + Schriften.
+# Einzelne Karten koennen in ihrer eigenen YAML mit "palette: ..." abweichen.
+
+preset: daily           # daily · jungle · ocean · violet · ember · amber · sand (siehe config/palettes.yml)
+
+# Nur fuer preset: daily -> jeden Tag eine andere Palette
+rotation:
+  by: cycle             # cycle = der Reihe nach · weekday = 7 Eintraege, Montag bis Sonntag
+  palettes: [jungle, ocean, violet, ember, amber, sand]
+  timezone: Europe/Zurich
+
+# Einzelne Farben der Palette ueberschreiben (optional), pro Modus, z. B.:
+#   overrides:
+#     dark:
+#       accent: "#7bd88f"
+#     light:
+#       accent: "#1f7a43"
+overrides: {}
+
+fonts:
+  display: space-grotesk   # Titel: space-grotesk · fraunces · inter
+  body: inter

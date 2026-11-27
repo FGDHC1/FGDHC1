@@ -1,0 +1,120 @@
+# ─────────────────────────────────────────────────────────────
+#  Build profile
+#  Job 1 "validate": prueft config/*.yml gegen die Schemas
+#  Job 2 "build":    baut alle SVGs und committet sie
+# ─────────────────────────────────────────────────────────────
+name: Build profile
+
+# 1) WANN laeuft der Workflow?
+on:
+  push:
+    branches: [main]
+    paths:                       # nur wenn sich etwas Relevantes aendert
+      - config/**
+      - scripts/**
+      - package.json
+      - package-lock.json
+  pull_request:                  
+    paths: [config/**, scripts/**]
+  schedule:
+    - cron: '5 23 * * *'         # UTC
+  workflow_dispatch:       
+    inputs:                   
+      palette:
+        description: 'Palette erzwingen (auto = normale Tagesfarbe)'
+        type: choice
+        default: auto
+        options: [auto, jungle, ocean, violet, ember, amber, sand]
+
+permissions:
+  contents: read
+
+
+concurrency:
+  group: profile-write #Nie zwei schreibende Workflows gleichzeitig (gleiche Gruppe wie Guestbook)
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate config
+    runs-on: ubuntu-26.04        
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Generate schemas
+        run: node scripts/schemas.js
+      - name: Check config/*.yml
+        run: node -e "require('./scripts/config'); console.log('config ok')"
+
+  build:
+    name: Build SVGs
+    needs: validate              # startet nur, wenn "validate" gruen ist
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-26.04        
+    timeout-minutes: 10
+    permissions:
+      contents: write            
+    env:               
+      PALETTE: ${{ inputs.palette }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Update schemas (Autocomplete-Listen)
+        run: node scripts/schemas.js
+
+      - name: Palette of the day
+        run: |
+          P=$(node -e "console.log(require('./scripts/config').todayPalette())")
+          echo "Heute: $P"
+          echo "### 🎨 Palette heute: \`$P\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build cards
+        run: node scripts/build-cards.js
+
+      - name: Contribution stats
+        run: node scripts/generate-stats.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+
+      - name: Music "On repeat"
+        run: node scripts/music-top.js
+        continue-on-error: true    
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+
+      - name: Redraw guestbook map
+        run: node scripts/guestbook.js --render
+
+    
+      - name: Commit changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A assets schemas .vscode README.md guestbook.json guestbook-map-*.svg
+          if git diff --cached --quiet; then
+            echo "Nichts geaendert."
+          else
+            git commit -m "🎨 build profile"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### Build profile" >> "$GITHUB_STEP_SUMMARY"
+          echo "Trigger: \`${{ github.event_name }}\` · Runner: \`${{ runner.os }}\` · Commit: \`${{ github.sha }}\`" >> "$GITHUB_STEP_SUMMARY"

@@ -1,3 +1,7 @@
+# ─────────────────────────────────────────────────────────────
+#  Guestbook
+#  Neuer/geaenderter Kommentar im Issue "Guestbook" -> pruefen -> Tabelle + Karte neu bauen
+# ─────────────────────────────────────────────────────────────
 name: Guestbook
 
 on:
@@ -5,403 +9,98 @@ on:
     types: [created, edited, deleted]
 
 concurrency:
-  group: guestbook
+  group: profile-write           # gleiche Gruppe wie "Build profile"
   cancel-in-progress: false
 
 jobs:
+  # ── Job 1: Kommentar pruefen ────────────────────────────────
   moderate:
     name: Moderate comment
+    # Job-Bedingung: nur im Guestbook-Issue und nicht beim Loeschen
     if: ${{ github.event.issue.title == 'Guestbook' && github.event.action != 'deleted' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
-      issues: write
-      contents: read
+      issues: write              # darf Kommentare loeschen/schreiben
     outputs:
-      allowed: ${{ steps.check.outputs.allowed }}
+      allowed: ${{ steps.check.outputs.allowed }}   # Ergebnis fuer Job 2
 
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v5
-
       - name: Check comment
         id: check
-        uses: actions/github-script@v8
+        uses: actions/github-script@v8   # fertige Action: JavaScript mit API-Client "github"
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const fs = require('fs');
-
             const username = context.payload.comment.user.login;
-            const body = context.payload.comment.body || '';
+            const body = (context.payload.comment.body || '').trim();
             const commentId = context.payload.comment.id;
 
             let reason = null;
-
-            // 1. Duplicate check
-            const { data: issueComments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              per_page: 100,
+            const { data: all } = await github.rest.issues.listComments({
+              ...context.repo, issue_number: context.issue.number, per_page: 100,
             });
-            const alreadyExists = context.payload.action === 'created' &&
-              issueComments.some(c => c.user.login === username && c.id !== commentId);
-            if (alreadyExists) {
-              reason = 'duplicate';
-            }
+            if (context.payload.action === 'created' &&
+                all.some(c => c.user.login === username && c.id !== commentId)) reason = 'duplicate';
+            if (!reason && body.length > 500) reason = 'too_long';
+            if (!reason && /^[\s01]+$/.test(body) && body.length > 5) reason = 'binary';
+            if (!reason && /^[\s.\-\/]+$/.test(body) && body.length > 5) reason = 'morse';
+            if (!reason && /^[A-Za-z0-9+/]+=*$/.test(body.replace(/\s/g, '')) && body.length > 20) reason = 'base64';
+            if (!reason && /^[0-9a-fA-F\s]+$/.test(body) && body.replace(/\s/g, '').length > 10) reason = 'hex';
 
-            const binaryPattern = /^[\s01]+$/;
-            const morsePattern = /^[\s.\-\/]+$/;
-            const base64Pattern = /^[A-Za-z0-9+/]+=*$/;
-            const hexPattern = /^[0-9a-fA-F\s]+$/;
-            const strippedBody = body.trim();
-
-            if (!reason && body.length > 500) {
-              reason = 'too_long';
-            }
-            if (!reason && binaryPattern.test(strippedBody) && strippedBody.length > 5) {
-              reason = 'binary';
-            }
-            if (!reason && morsePattern.test(strippedBody) && strippedBody.length > 5) {
-              reason = 'morse';
-            }
-            if (!reason && base64Pattern.test(strippedBody.replace(/\s/g, '')) && strippedBody.length > 20) {
-              reason = 'base64';
-            }
-            if (!reason && hexPattern.test(strippedBody) && strippedBody.replace(/\s/g, '').length > 10) {
-              reason = 'hex';
-            }
             if (reason) {
               const messages = {
                 duplicate: `❌ Hey @${username} — du hast bereits einen Eintrag im Guestbook. Pro Person ist nur ein Eintrag erlaubt.`,
                 too_long:  `❌ Hey @${username} — dein Kommentar ist leider zu lang (max. 500 Zeichen). Bitte fass dich etwas kürzer!`,
                 binary:    `❌ Hey @${username} — Binärcode ist zwar kreativ, aber kein gültiger Guestbook-Eintrag. 😄`,
                 morse:     `❌ Hey @${username} — Morsecode ist nett, aber bitte schreib normal. 😄`,
-                base64: `❌ Hey @${username} — bitte schreib normal und nicht in Base64. 😄`,
-                hex:    `❌ Hey @${username} — Hex-Code ist kein gültiger Guestbook-Eintrag. 😄`,
+                base64:    `❌ Hey @${username} — bitte schreib normal und nicht in Base64. 😄`,
+                hex:       `❌ Hey @${username} — Hex-Code ist kein gültiger Guestbook-Eintrag. 😄`,
               };
-
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body: messages[reason],
-              });
-
-              await github.rest.issues.deleteComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: commentId,
-              });
-
+              await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body: messages[reason] });
+              await github.rest.issues.deleteComment({ ...context.repo, comment_id: commentId });
               core.setOutput('allowed', 'false');
-              console.log(`Kommentar von @${username} abgelehnt: ${reason}`);
+              core.notice(`Kommentar von @${username} abgelehnt: ${reason}`);
             } else {
               core.setOutput('allowed', 'true');
-              console.log(`Kommentar von @${username} akzeptiert.`);
             }
 
-  update_guestbook:
+  # ── Job 2: Guestbook neu bauen ──────────────────────────────
+  update:
     name: Update guestbook
-    needs: moderate
+    needs: moderate              # wartet auf Job 1 und bekommt dessen outputs
+    # always(): auch laufen, wenn "moderate" uebersprungen wurde (beim Loeschen)
     if: |
       always() &&
       github.event.issue.title == 'Guestbook' &&
       (github.event.action == 'deleted' || needs.moderate.outputs.allowed == 'true')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
 
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
-      - name: Update guestbook
-        uses: actions/github-script@v8
+      - uses: actions/setup-node@v6
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            const fs = require('fs');
+          node-version: 24
+          cache: npm
 
-            function formatDate(dateStr) {
-              const d = new Date(dateStr);
-              const pad = n => String(n).padStart(2, '0');
-              return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-            }
+      - run: npm ci
 
-            function getFlag(location) {
-              if (!location) return '';
-              
-              const twoLetterMatch = location.trim().match(/\b([A-Za-z]{2})\b$/);
-              
-              const nameToCode = {
-                'afghanistan': 'AF', 'albania': 'AL', 'algeria': 'DZ', 'andorra': 'AD',
-                'angola': 'AO', 'argentina': 'AR', 'armenia': 'AM', 'australia': 'AU',
-                'austria': 'AT', 'azerbaijan': 'AZ', 'österreich': 'AT',
-                'bahamas': 'BS', 'bahrain': 'BH', 'bangladesh': 'BD', 'barbados': 'BB',
-                'belarus': 'BY', 'belgium': 'BE', 'belgien': 'BE', 'belize': 'BZ',
-                'benin': 'BJ', 'bhutan': 'BT', 'bolivia': 'BO', 'bosnia': 'BA',
-                'botswana': 'BW', 'brazil': 'BR', 'brasil': 'BR', 'brunei': 'BN',
-                'bulgaria': 'BG', 'burkina faso': 'BF', 'burundi': 'BI',
-                'cambodia': 'KH', 'cameroon': 'CM', 'canada': 'CA', 'cape verde': 'CV',
-                'central african republic': 'CF', 'chad': 'TD', 'chile': 'CL',
-                'china': 'CN', 'colombia': 'CO', 'comoros': 'KM', 'congo': 'CG',
-                'costa rica': 'CR', 'croatia': 'HR', 'cuba': 'CU', 'cyprus': 'CY',
-                'czech republic': 'CZ', 'czechia': 'CZ', 'tschechien': 'CZ',
-                'denmark': 'DK', 'dänemark': 'DK', 'djibouti': 'DJ', 'dominica': 'DM',
-                'dominican republic': 'DO',
-                'ecuador': 'EC', 'egypt': 'EG', 'ägypten': 'EG', 'el salvador': 'SV',
-                'equatorial guinea': 'GQ', 'eritrea': 'ER', 'estonia': 'EE',
-                'eswatini': 'SZ', 'ethiopia': 'ET',
-                'fiji': 'FJ', 'finland': 'FI', 'finnland': 'FI', 'france': 'FR',
-                'frankreich': 'FR',
-                'gabon': 'GA', 'gambia': 'GM', 'georgia': 'GE', 'germany': 'DE',
-                'deutschland': 'DE', 'ghana': 'GH', 'greece': 'GR', 'griechenland': 'GR',
-                'grenada': 'GD', 'guatemala': 'GT', 'guinea': 'GN',
-                'guinea-bissau': 'GW', 'guyana': 'GY',
-                'haiti': 'HT', 'honduras': 'HN', 'hungary': 'HU', 'ungarn': 'HU',
-                'iceland': 'IS', 'island': 'IS', 'india': 'IN', 'indonesia': 'ID',
-                'iran': 'IR', 'iraq': 'IQ', 'ireland': 'IE', 'irland': 'IE',
-                'israel': 'IL', 'italy': 'IT', 'italien': 'IT', 'ivory coast': 'CI',
-                "cote d'ivoire": 'CI',
-                'jamaica': 'JM', 'japan': 'JP', 'jordan': 'JO',
-                'kazakhstan': 'KZ', 'kenya': 'KE', 'kiribati': 'KI', 'kuwait': 'KW',
-                'kyrgyzstan': 'KG',
-                'laos': 'LA', 'latvia': 'LV', 'lebanon': 'LB', 'lesotho': 'LS',
-                'liberia': 'LR', 'libya': 'LY', 'liechtenstein': 'LI', 'lithuania': 'LT',
-                'luxembourg': 'LU', 'luxemburg': 'LU',
-                'madagascar': 'MG', 'malawi': 'MW', 'malaysia': 'MY', 'maldives': 'MV',
-                'mali': 'ML', 'malta': 'MT', 'marshall islands': 'MH', 'mauritania': 'MR',
-                'mauritius': 'MU', 'mexico': 'MX', 'mexiko': 'MX', 'micronesia': 'FM',
-                'moldova': 'MD', 'monaco': 'MC', 'mongolia': 'MN', 'montenegro': 'ME',
-                'morocco': 'MA', 'marokko': 'MA', 'mozambique': 'MZ', 'myanmar': 'MM',
-                'namibia': 'NA', 'nauru': 'NR', 'nepal': 'NP', 'netherlands': 'NL',
-                'niederlande': 'NL', 'new zealand': 'NZ', 'neuseeland': 'NZ',
-                'nicaragua': 'NI', 'niger': 'NE', 'nigeria': 'NG', 'north korea': 'KP',
-                'north macedonia': 'MK', 'norway': 'NO', 'norwegen': 'NO',
-                'oman': 'OM',
-                'pakistan': 'PK', 'palau': 'PW', 'palestine': 'PS', 'panama': 'PA',
-                'papua new guinea': 'PG', 'paraguay': 'PY', 'peru': 'PE',
-                'philippines': 'PH', 'poland': 'PL', 'polen': 'PL', 'portugal': 'PT',
-                'qatar': 'QA',
-                'romania': 'RO', 'rumänien': 'RO', 'russia': 'RU', 'russland': 'RU',
-                'rwanda': 'RW',
-                'saint kitts and nevis': 'KN', 'saint lucia': 'LC',
-                'saint vincent': 'VC', 'samoa': 'WS', 'san marino': 'SM',
-                'sao tome and principe': 'ST', 'saudi arabia': 'SA',
-                'saudi-arabien': 'SA', 'senegal': 'SN', 'serbia': 'RS', 'serbien': 'RS',
-                'seychelles': 'SC', 'sierra leone': 'SL', 'singapore': 'SG',
-                'singapur': 'SG', 'slovakia': 'SK', 'slowakei': 'SK',
-                'slovenia': 'SI', 'slowenien': 'SI', 'solomon islands': 'SB',
-                'somalia': 'SO', 'south africa': 'ZA', 'südafrika': 'ZA',
-                'south korea': 'KR', 'korea': 'KR', 'south sudan': 'SS', 'spain': 'ES',
-                'spanien': 'ES', 'sri lanka': 'LK', 'sudan': 'SD', 'suriname': 'SR',
-                'sweden': 'SE', 'schweden': 'SE', 'switzerland': 'CH', 'schweiz': 'CH',
-                'syria': 'SY',
-                'taiwan': 'TW', 'tajikistan': 'TJ', 'tanzania': 'TZ', 'thailand': 'TH',
-                'timor-leste': 'TL', 'togo': 'TG', 'tonga': 'TO',
-                'trinidad and tobago': 'TT', 'tunisia': 'TN', 'turkey': 'TR',
-                'türkei': 'TR', 'türkiye': 'TR', 'turkmenistan': 'TM', 'tuvalu': 'TV',
-                'uganda': 'UG', 'ukraine': 'UA', 'united arab emirates': 'AE',
-                'uae': 'AE', 'united kingdom': 'GB', 'uk': 'GB', 'england': 'GB',
-                'scotland': 'GB', 'wales': 'GB', 'united states': 'US', 'usa': 'US',
-                'uruguay': 'UY', 'uzbekistan': 'UZ',
-                'vanuatu': 'VU', 'vatican': 'VA', 'vatikan': 'VA', 'venezuela': 'VE',
-                'vietnam': 'VN',
-                'yemen': 'YE',
-                'zambia': 'ZM', 'zimbabwe': 'ZW',
-              };
-            
-              const loc = location.toLowerCase().trim();
-            
-              for (const [name, code] of Object.entries(nameToCode)) {
-                if (loc.includes(name)) return codeToFlag(code);
-              }
-            
-              if (twoLetterMatch) {
-                const code = twoLetterMatch[1].toUpperCase();
-                if (code.match(/^[A-Z]{2}$/) && !['ST', 'DR', 'MR', 'MS'].includes(code)) {
-                  return codeToFlag(code);
-                }
-              }
-            
-              return '';
-            }
-            
-            function codeToFlag(code) {
-              return [...code.toUpperCase()].map(c =>
-                String.fromCodePoint(0x1F1E6 - 65 + c.charCodeAt(0))
-              ).join('');
-            }
-
-            async function geocode(location) {
-              try {
-                const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(location)}&format=json&limit=1`;
-                const res = await fetch(url, { headers: { 'User-Agent': 'github-guestbook-action' } });
-                const data = await res.json();
-                if (data.length > 0) {
-                  return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
-                }
-              } catch (e) {
-                console.log(`Geocoding fehlgeschlagen fuer "${location}": ${e.message}`);
-              }
-              return { lat: null, lon: null };
-            }
-
-            async function generateMapSVG(entries) {
-              const withCoords = entries.filter(e => e.lat !== null && e.lon !== null);
-              const W = 860, H = 440;
-
-              const geoRes = await fetch('https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson');
-              const world = await geoRes.json();
-
-              function project(lon, lat) {
-                const x = (lon + 180) / 360 * W;
-                const y = (90 - lat) / 180 * H;
-                return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
-              }
-
-              function geometryToPath(geometry) {
-                const polys = geometry.type === 'Polygon'
-                  ? [geometry.coordinates]
-                  : geometry.coordinates;
-                return polys.map(poly =>
-                  poly.map(ring =>
-                    ring.map((c, i) => {
-                      const [x, y] = project(c[0], c[1]);
-                      return `${i === 0 ? 'M' : 'L'}${x},${y}`;
-                    }).join(' ') + 'Z'
-                  ).join(' ')
-                ).join(' ');
-              }
-
-              const landPaths = world.features.map(f => {
-                try {
-                  const d = geometryToPath(f.geometry);
-                  return `<path d="${d}" fill="#21262d" stroke="#30363d" stroke-width="0.4"/>`;
-                } catch(e) { return ''; }
-              }).filter(Boolean).join('\n');
-
-              const markers = withCoords.map(e => {
-                const [x, y] = project(e.lon, e.lat);
-                return `<g>
-                  <circle cx="${x}" cy="${y}" r="5" fill="#238636" stroke="#2ea043" stroke-width="1.5" opacity="0.9"/>
-                  <circle cx="${x}" cy="${y}" r="10" fill="#238636" opacity="0.2"/>
-                  <title>@${e.username}${e.location ? ' - ' + e.location : ''}</title>
-                </g>`;
-              }).join('\n');
-
-              const count = withCoords.length;
-
-              return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-                <rect width="${W}" height="${H}" fill="#0d1117" rx="8"/>
-                <line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="#21262d" stroke-width="0.8" stroke-dasharray="4,4"/>
-                ${landPaths}
-                ${markers}
-                <text x="12" y="${H - 10}" fill="#8b949e" font-size="11" font-family="sans-serif">${count} visitor${count !== 1 ? 's' : ''} from around the world</text>
-              </svg>`;
-            }
-
-            function generateTable(entries) {
-              if (entries.length === 0) return '_No entries yet. Be the first to sign!_\n';
-
-              const latest = [...entries].sort((a, b) => new Date(b.date) - new Date(a.date))[0];
-              const latestLine = `> 👋 Last signed by [@${latest.username}](https://github.com/${latest.username}) on ${latest.date}\n\n`;
-              const header = `| | Name | Date | Message |\n|---|---|---|---|\n`;
-              const rows = entries.map(e => {
-                const avatar = `<img src="https://avatars.githubusercontent.com/${e.username}" width="60" height="60"/>`;
-                const flag = e.location ? ' ' + getFlag(e.location) : '';
-                const msg = (e.message || '').replace(/\|/g, '\\|').replace(/(\r\n|\r|\n)/g, ' ');
-                return `| ${avatar} | [@${e.username}](https://github.com/${e.username})${flag} | ${e.date} | ${msg} |`;
-              }).join('\n');
-
-              return latestLine + header + rows + '\n';
-            }
-
-            const query = `query($owner:String!, $name:String!, $issue_number:Int!) {
-              repository(owner:$owner, name:$name) {
-                issue(number:$issue_number) {
-                  comments(first:100, orderBy:{direction:DESC, field:UPDATED_AT}) {
-                    nodes {
-                      author {
-                        login
-                        url
-                        __typename
-                        ... on User {
-                          location
-                        }
-                      }
-                      bodyText
-                      updatedAt
-                    }
-                  }
-                }
-              }
-            }`;
-
-            const result = await github.graphql(query, {
-              owner: context.repo.owner,
-              name: context.repo.repo,
-              issue_number: context.issue.number
-            });
-
-            const comments = result.repository.issue.comments.nodes .filter(c => c.author.__typename !== 'Bot');
-
-            let stored = [];
-            if (fs.existsSync('guestbook.json')) {
-              const raw = fs.readFileSync('guestbook.json', 'utf8').trim();
-              if (raw && raw !== '[]') {
-                try { stored = JSON.parse(raw); } catch(e) { stored = []; }
-              }
-            }
-
-            const storedMap = Object.fromEntries(stored.map(e => [e.username, e]));
-
-            for (const comment of comments) {
-              const username = comment.author.login;
-              const location = comment.author.location || null;
-              const existing = storedMap[username];
-
-              if (!existing || existing.location !== location) {
-                let coords = { lat: null, lon: null };
-                if (location) coords = await geocode(location);
-                storedMap[username] = {
-                  username,
-                  message: comment.bodyText.trim(),
-                  date: formatDate(comment.updatedAt),
-                  location,
-                  lat: coords.lat,
-                  lon: coords.lon,
-                };
-              } else {
-                storedMap[username].message = comment.bodyText.trim();
-                storedMap[username].date = formatDate(comment.updatedAt);
-              }
-            }
-
-            const activeUsernames = new Set(comments.map(c => c.author.login));
-            const entries = Object.values(storedMap).filter(e => activeUsernames.has(e.username));
-
-            entries.sort((a, b) => new Date(a.date) - new Date(b.date));
-
-            fs.writeFileSync('guestbook.json', JSON.stringify(entries, null, 2), 'utf8');
-            fs.writeFileSync('guestbook-map.svg', await generateMapSVG(entries), 'utf8');
-
-            let readme = fs.readFileSync('README.md', 'utf8');
-            const newContent = generateTable(entries);
-            readme = readme.replace(
-              /<!-- Guestbook -->\n[\s\S]*?<!-- \/Guestbook -->/,
-              `<!-- Guestbook -->\n${newContent}<!-- /Guestbook -->`
-            );
-            fs.writeFileSync('README.md', readme, 'utf8');
-
-      - name: Commit
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git pull --rebase --autostash origin main
-          git add README.md guestbook.json guestbook-map.svg
-          git commit -m '✍️ guestbook update' || echo "Nothing to commit"
-          git push
+      - name: Rebuild guestbook
+        run: node scripts/guestbook.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+
+      - name: Commit changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A README.md guestbook.json guestbook-map-*.svg assets/flags
+          if git diff --cached --quiet; then
+            echo "Nichts geaendert."
+          else
+            git commit -m "✍️ guestbook update"
+            git pull --rebase origin main
+            git push
+          fi

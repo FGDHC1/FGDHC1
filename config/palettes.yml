@@ -1,0 +1,186 @@
+# Fertige Farbpaletten. Auswaehlen in config/theme.yml (preset: ...)
+# oder pro Karte in der jeweiligen YAML (palette: ...).
+#
+# Jede Palette hat ZWEI Varianten:
+#   dark  -> wird gezeigt, wenn der Besucher GitHub dunkel nutzt (Hintergrund #0d1117)
+#   light -> wird gezeigt, wenn der Besucher GitHub hell nutzt   (Hintergrund #ffffff)
+# GitHub waehlt automatisch per <picture>, du musst nichts tun.
+#
+# Eigene Palette: einen Block kopieren, umbenennen, Werte aendern.
+# art    = Motiv im Header: leaves (Blaetter) · waves (Wellen) · dunes (Duenen mit Sonne)
+# layers = 5 Farben fuer das Motiv, hinten -> vorne
+# spotify = Hintergrund der Now-playing-Karte (deren Text ist immer weiss -> bleibt dunkel)
+
+jungle:            # Gruen
+  art: leaves
+  dark:
+    bg: "#14311d"
+    surface: "#1d3f28"
+    surface2: "#244c31"
+    line: "#2e5c3d"
+    text: "#e4efe7"
+    muted: "#93b19d"
+    faint: "#5e7f6a"
+    accent: "#6cc489"
+    accentSoft: "#a6dcb2"
+    highlight: "#d4ec8c"
+    layers: ["#163323", "#1f4a31", "#2c6643", "#3f8a59", "#5fb47a"]
+    spotify: "#14311d"
+  light:
+    bg: "#c7e3d1"
+    surface: "#e8f3ec"
+    surface2: "#bbdbc6"
+    line: "#98c2a8"
+    text: "#12291b"
+    muted: "#476451"
+    faint: "#67816f"
+    accent: "#2f8f52"
+    accentSoft: "#2c6643"
+    highlight: "#5f8a00"
+    layers: ["#d2e8d7", "#b0d6b9", "#86bf95", "#5ba56f", "#3c8655"]
+    spotify: "#13221a"
+
+ocean:             # Blau
+  art: waves
+  dark:
+    bg: "#142331"
+    surface: "#1d2e3f"
+    surface2: "#24384c"
+    line: "#2e455c"
+    text: "#e3edf8"
+    muted: "#93abc8"
+    faint: "#5f7899"
+    accent: "#4ea1f3"
+    accentSoft: "#9ccaf8"
+    highlight: "#7ee6d4"
+    layers: ["#122138", "#183052", "#1f4373", "#2a5c9c", "#3a7bc7"]
+    spotify: "#142331"
+  light:
+    bg: "#c7d4e3"
+    surface: "#e8edf3"
+    surface2: "#bbcadb"
+    line: "#98adc2"
+    text: "#0f2a4d"
+    muted: "#3e5a7b"
+    faint: "#61779a"
+    accent: "#1f6fc9"
+    accentSoft: "#1d5aa8"
+    highlight: "#0e8f7e"
+    layers: ["#d6e6f7", "#b5d1f0", "#89b5e6", "#5993d5", "#2f72c0"]
+    spotify: "#101c2e"
+
+violet:            # Violett
+  art: waves
+  dark:
+    bg: "#1c1431"
+    surface: "#261d3f"
+    surface2: "#2f244c"
+    line: "#3a2e5c"
+    text: "#ece6f8"
+    muted: "#a99dca"
+    faint: "#716593"
+    accent: "#a184f2"
+    accentSoft: "#cbb9ff"
+    highlight: "#f3a6dc"
+    layers: ["#22193d", "#30235a", "#432f7d", "#5b3fa6", "#7856d1"]
+    spotify: "#1c1431"
+  light:
+    bg: "#cdc7e3"
+    surface: "#eae8f3"
+    surface2: "#c3bbdb"
+    line: "#a198c2"
+    text: "#2b1a55"
+    muted: "#584b7f"
+    faint: "#73689e"
+    accent: "#6c4dd6"
+    accentSoft: "#5a3eb8"
+    highlight: "#b8337f"
+    layers: ["#e3dcf8", "#cabef1", "#aa99e6", "#8770d7", "#6447c2"]
+    spotify: "#1a152b"
+
+ember:             # Rot
+  art: leaves
+  dark:
+    bg: "#311416"
+    surface: "#3f1d1f"
+    surface2: "#4c2427"
+    line: "#5c2e31"
+    text: "#f4e6e7"
+    muted: "#c49a9e"
+    faint: "#8c6368"
+    accent: "#e8636c"
+    accentSoft: "#f4a3a8"
+    highlight: "#ffc47a"
+    layers: ["#38181c", "#552025", "#782a31", "#a23840", "#cf4c55"]
+    spotify: "#311416"
+  light:
+    bg: "#e3c7c8"
+    surface: "#f3e8e9"
+    surface2: "#dbbbbd"
+    line: "#c2989c"
+    text: "#4d1419"
+    muted: "#7c454b"
+    faint: "#996267"
+    accent: "#c4323c"
+    accentSoft: "#a52a33"
+    highlight: "#b55f00"
+    layers: ["#f4d7d9", "#ecb8bc", "#e08e94", "#cf6069", "#b8404a"]
+    spotify: "#231417"
+
+amber:             # Orange
+  art: leaves
+  dark:
+    bg: "#312214"
+    surface: "#3f2d1d"
+    surface2: "#4c3724"
+    line: "#5c442e"
+    text: "#f6ecdf"
+    muted: "#c9a982"
+    faint: "#8f7554"
+    accent: "#f0923c"
+    accentSoft: "#f8c28d"
+    highlight: "#ffdc5c"
+    layers: ["#382411", "#573615", "#7a4a19", "#a5621e", "#d07e28"]
+    spotify: "#312214"
+  light:
+    bg: "#edd5b8"
+    surface: "#f7eee3"
+    surface2: "#e5caa6"
+    line: "#d8af78"
+    text: "#4b2a07"
+    muted: "#77552b"
+    faint: "#93744d"
+    accent: "#c4630e"
+    accentSoft: "#a3520b"
+    highlight: "#937000"
+    layers: ["#f4e3c9", "#ecce9f", "#e1b06e", "#cf8d3f", "#b96d1c"]
+    spotify: "#231a10"
+
+sand:              # Beige
+  art: dunes
+  dark:
+    bg: "#2a241b"
+    surface: "#372f25"
+    surface2: "#433a2e"
+    line: "#514739"
+    text: "#f0e6d6"
+    muted: "#c2ad8f"
+    faint: "#8a7860"
+    accent: "#c8a97e"
+    accentSoft: "#e0c9a4"
+    highlight: "#e07a4f"
+    layers: ["#2a221b", "#3a2f24", "#4f3f2f", "#6b543c", "#8c6d4c"]
+    spotify: "#2a241b"
+  light:
+    bg: "#e0d4c5"
+    surface: "#f2eee8"
+    surface2: "#d6c7b6"
+    line: "#c1ab90"
+    text: "#2f271f"
+    muted: "#695849"
+    faint: "#887559"
+    accent: "#9a714b"
+    accentSoft: "#7a5434"
+    highlight: "#b5532f"
+    layers: ["#efe4d2", "#e2d0b3", "#d2b892", "#bd9b72", "#9f7a54"]
+    spotify: "#2f271f"

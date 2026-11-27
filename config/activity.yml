@@ -1,0 +1,19 @@
+# Abschnitt "Activity": Titel + Stats-Karten (assets/stats-*.svg)
+
+palette: ""
+
+section:
+  title: Activity
+  note: updated daily
+
+days: 90            # wie viele Tage das Balkendiagramm zeigt (30 bis 180)
+
+labels:
+  total: Total contributions
+  totalSub: All time
+  current: Current streak
+  longest: Longest streak
+  dates: true                     # false = Datumsbereiche unter den Streaks ausblenden
+  chart: Last {days} days
+  chartCount: "{n} contributions"
+  peak: "Peak {n} · {date}"

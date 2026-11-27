@@ -1,0 +1,12 @@
+{
+  "yaml.schemas": {
+    "./schemas/palettes.schema.json": "config/palettes.yml",
+    "./schemas/theme.schema.json": "config/theme.yml",
+    "./schemas/header.schema.json": "config/header.yml",
+    "./schemas/about.schema.json": "config/about.yml",
+    "./schemas/stack.schema.json": "config/stack.yml",
+    "./schemas/music.schema.json": "config/music.yml",
+    "./schemas/activity.schema.json": "config/activity.yml",
+    "./schemas/guestbook.schema.json": "config/guestbook.yml"
+  }
+}

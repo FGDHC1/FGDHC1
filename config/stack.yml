@@ -1,0 +1,57 @@
+# Abschnitt "Stack": Titel + Karte (assets/stack.svg)
+#
+# Ein Eintrag kann einfach nur der Icon-Name sein:   - docker
+#   -> Icon und Beschriftung ("Docker") kommen automatisch von simpleicons.org.
+# Eigene Beschriftung:                               - { icon: ubuntu, label: Ubuntu Server }
+# Kein Icon vorhanden (z. B. bazzite)?  -> Kachel mit Initialen, oder eigene SVG
+#   unter config/icons/bazzite.svg ablegen, dann wird die verwendet.
+# Gruppen-title und note: "" = ausblenden.
+# Mehr als 9 Eintraege in einer Gruppe? Bricht automatisch auf eine 2. Zeile um.
+
+# Eigene Palette nur fuer diese Karte (leer lassen = die aus theme.yml):
+palette: ""
+
+section:
+  title: "My know how"
+  note: ""
+
+groups:
+  - title: Use daily
+    note: systems & tools
+    items:
+      - bazzite
+      - macos
+      - windows
+      - git
+      - homeassistant
+      - { icon: ubiquiti, label: UniFi }
+      - tailscale
+
+  - title: Experience with
+    note: Set Up and run at home
+    items:
+      - { icon: ubuntu, label: Ubuntu Server }
+      - { icon: traefikproxy, label: Traefik }
+      - portainer
+      - jellyfin
+      - wireguard
+      - synology
+      - raspberrypi
+      - docker
+
+  - title: Languages I know
+    items:
+      - python
+      - { icon: gnubash, label: Bash }
+      - html5
+      - css
+      - yaml
+
+  - title: Had contact with
+    note: school & side projects
+    items:
+      - cplusplus
+      - mysql
+      - lua
+      - redscript
+      - javascript

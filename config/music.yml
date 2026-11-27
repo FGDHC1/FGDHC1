@@ -1,0 +1,24 @@
+# Abschnitt "Music": Titel + Now playing + Karte "On repeat" (assets/music-top.svg)
+
+palette: ""
+
+section:
+  title: Music
+  note: live from Spotify
+
+nowPlaying:
+  uid: qm1r7xvymijnabnlwux03rl6u
+  theme: default
+
+onRepeat:
+  # Woher kommen die Top-Songs?
+  #   none    -> keine zweite Karte, Now playing steht alleine
+  #   lastfm  -> Last.fm (1 Secret: LASTFM_API_KEY, braucht keine Spotify-App)
+  #   spotify -> deine Spotify-App (3 Secrets, siehe SETUP.md)
+  provider: spotify
+  user: ""          # nur fuer lastfm: dein Last.fm-Benutzername
+  count: 5          # 1 bis 6
+  range: month      # week | month | half-year | all-time
+  title: On repeat         # "" = ausblenden
+  # Text oben rechts. Weglassen = automatisch ("last 4 weeks" ...), "" = ausblenden
+  # rangeLabel: last month
