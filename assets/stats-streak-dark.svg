@@ -3,7 +3,7 @@
   <rect width="900" height="150" rx="18" fill="#14311d"/>
   <line x1="300" y1="36" x2="300" y2="114" stroke="#2e5c3d"/>
   <line x1="600" y1="36" x2="600" y2="114" stroke="#2e5c3d"/>
-  <text x="150" y="72" text-anchor="middle" font-size="40" font-weight="700" fill="#e4efe7">508</text>
+  <text x="150" y="72" text-anchor="middle" font-size="40" font-weight="700" fill="#e4efe7">509</text>
   <text x="150" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#93b19d">Total contributions</text>
   <text x="150" y="121" text-anchor="middle" font-size="12" fill="#5e7f6a">All time</text>
   <text x="450" y="72" text-anchor="middle" font-size="40" font-weight="700" fill="#d4ec8c">2</text>

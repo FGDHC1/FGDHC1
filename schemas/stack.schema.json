@@ -71,6 +71,7 @@
                       "enum": [
                         "apple",
                         "bazzite",
+                        "windows",
                         "1001tracklists",
                         "1and1",
                         "1dot1dot1dot1",
@@ -3546,6 +3547,7 @@
                       "markdownEnumDescriptions": [
                         "eigenes Icon (config/icons/apple.svg)",
                         "eigenes Icon (config/icons/bazzite.svg)",
+                        "eigenes Icon (config/icons/windows.svg)",
                         "1001Tracklists",
                         "1&1",
                         "1.1.1.1",
@@ -7039,6 +7041,7 @@
                           "enum": [
                             "apple",
                             "bazzite",
+                            "windows",
                             "1001tracklists",
                             "1and1",
                             "1dot1dot1dot1",
@@ -10514,6 +10517,7 @@
                           "markdownEnumDescriptions": [
                             "eigenes Icon (config/icons/apple.svg)",
                             "eigenes Icon (config/icons/bazzite.svg)",
+                            "eigenes Icon (config/icons/windows.svg)",
                             "1001Tracklists",
                             "1&1",
                             "1.1.1.1",
