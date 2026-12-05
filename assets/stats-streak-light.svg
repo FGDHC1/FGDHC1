@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" font-family="'Segoe UI', Inter, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Contribution streaks">
   <title>Contribution streaks</title>
-  <rect width="900" height="150" rx="18" fill="#c7d4e3"/>
-  <line x1="300" y1="36" x2="300" y2="114" stroke="#98adc2"/>
-  <line x1="600" y1="36" x2="600" y2="114" stroke="#98adc2"/>
-  <text x="150" y="72" text-anchor="middle" font-size="40" font-weight="700" fill="#0f2a4d">509</text>
-  <text x="150" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#3e5a7b">Total contributions</text>
-  <text x="150" y="121" text-anchor="middle" font-size="12" fill="#61779a">All time</text>
-  <text x="450" y="72" text-anchor="middle" font-size="40" font-weight="700" fill="#0e8f7e">2</text>
-  <text x="450" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#0e8f7e">Current streak</text>
-  <text x="450" y="121" text-anchor="middle" font-size="12" fill="#61779a">26 Nov – 27 Nov</text>
-  <text x="750" y="72" text-anchor="middle" font-size="40" font-weight="700" fill="#0f2a4d">6</text>
-  <text x="750" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#3e5a7b">Longest streak</text>
-  <text x="750" y="121" text-anchor="middle" font-size="12" fill="#61779a">11 Oct 2024 – 16 Oct 2024</text>
+  <rect width="900" height="150" rx="18" fill="#cdc7e3"/>
+  <line x1="300" y1="36" x2="300" y2="114" stroke="#a198c2"/>
+  <line x1="600" y1="36" x2="600" y2="114" stroke="#a198c2"/>
+  <text x="150" y="72" text-anchor="middle" font-size="40" font-weight="700" fill="#2b1a55">448</text>
+  <text x="150" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#584b7f">Total contributions</text>
+  <text x="150" y="121" text-anchor="middle" font-size="12" fill="#73689e">All time</text>
+  <text x="450" y="72" text-anchor="middle" font-size="40" font-weight="700" fill="#b8337f">3</text>
+  <text x="450" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#b8337f">Current streak</text>
+  <text x="450" y="121" text-anchor="middle" font-size="12" fill="#73689e">2 Dec – 4 Dec</text>
+  <text x="750" y="72" text-anchor="middle" font-size="40" font-weight="700" fill="#2b1a55">6</text>
+  <text x="750" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#584b7f">Longest streak</text>
+  <text x="750" y="121" text-anchor="middle" font-size="12" fill="#73689e">11 Oct 2024 – 16 Oct 2024</text>
 </svg>

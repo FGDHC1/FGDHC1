@@ -26,7 +26,7 @@
 </picture>
 
 <!-- Music -->
-<p align="center"><a href="https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&redirect=true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&cover_image=true&theme=default&show_offline=true&background_color=142331&bar_color=4ea1f3&bar_color_cover=false&border_radius=18&interchange=true&profanity=false&hide_remaster=true"><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&cover_image=true&theme=default&show_offline=true&background_color=101c2e&bar_color=1d5aa8&bar_color_cover=false&border_radius=18&interchange=true&profanity=false&hide_remaster=true" width="35%" alt="Now playing on Spotify"></picture></a> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-top-dark.svg"><img src="assets/music-top-light.svg" width="63.5%" alt="Top tracks"></picture></p>
+<p align="center"><a href="https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&redirect=true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&cover_image=true&theme=default&show_offline=true&background_color=1c1431&bar_color=a184f2&bar_color_cover=false&border_radius=18&interchange=true&profanity=false&hide_remaster=true"><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=qm1r7xvymijnabnlwux03rl6u&cover_image=true&theme=default&show_offline=true&background_color=1a152b&bar_color=5a3eb8&bar_color_cover=false&border_radius=18&interchange=true&profanity=false&hide_remaster=true" width="35%" alt="Now playing on Spotify"></picture></a> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-top-dark.svg"><img src="assets/music-top-light.svg" width="63.5%" alt="Top tracks"></picture></p>
 <!-- /Music -->
 
 <br>
@@ -65,13 +65,13 @@
 </picture>
 
 <!-- Guestbook -->
-<sub>Last signed by <a href="https://github.com/Shrooxie">@Shrooxie</a> · 22.06.2026</sub>
+<sub>Last signed by <a href="https://github.com/deonramadani">@deonramadani</a> · 02.12.2026</sub>
 
 | Guest | Message |
 |:--|:--|
-| <img src="https://avatars.githubusercontent.com/deonramadani?s=96" width="48" height="48" alt="@deonramadani"><br>**[@deonramadani](https://github.com/deonramadani)** <img src="assets/flags/ch.svg" width="20" height="15" alt="CH" title="CH"><br><sub>09.06.2026</sub> | Hello Guys, i just wanted to say that our dear friend FGDHC1 is doing so-called "Arbeitszeitbetrug" while working! |
 | <img src="https://avatars.githubusercontent.com/EpicAlpaca55?s=96" width="48" height="48" alt="@EpicAlpaca55"><br>**[@EpicAlpaca55](https://github.com/EpicAlpaca55)**<br><sub>09.06.2026</sub> | Well, besides stealing the idea for a guest book from a friend and not having very good taste in music, he is alright. It also seems like he committed "Arbeitszeitbetrug". |
 | <img src="https://avatars.githubusercontent.com/Shrooxie?s=96" width="48" height="48" alt="@Shrooxie"><br>**[@Shrooxie](https://github.com/Shrooxie)**<br><sub>22.06.2026</sub> | Hi, I am the original inspiration for the guestbook :D Despite the not really tasteful music taste and his weird obsession with Farming Simulator he is a really cool guy (and a BIG nerd). Anyway he also likes to commit so-called "Arbeitszeitbetrug" on the daily |
+| <img src="https://avatars.githubusercontent.com/deonramadani?s=96" width="48" height="48" alt="@deonramadani"><br>**[@deonramadani](https://github.com/deonramadani)** <img src="assets/flags/ch.svg" width="20" height="15" alt="CH" title="CH"><br><sub>02.12.2026</sub> | Helly Guys, im trapped in the Lab with him. HELP! |
 <!-- /Guestbook -->
 
 <picture>
